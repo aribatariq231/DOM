@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Object Model</title>
+</head>
+
+<body>
+    <h1 id="Mytitle">Hello World!</h1>
+   <h1>Welcome</h1>
+   <p>Hello World!</p>
+   <div>
+    <button onclick="sayHello()">Click Me</button>
+   </div>
+
+   <form action="" onsubmit="CalculatePercentage(); return false;">
+    <div>
+        <div>
+            <label for="obtMarks">Obtain Marks:</label>
+        </div>
+        <div>
+            <input type="number" name="obtMarks" id="obtMarks">
+        </div>
+        <div>
+            <label for="totalmarks">Total Marks:</label>
+        </div>
+        <div>
+            <input type="number" name="totalmarks" id="totalmarks">
+        </div>
+        <button type="submit">Calculate</button>
+    </div>
+   </form>
+   <div id="result"></div>
+
+   <script>
+
+    // Simple function call
+    function sayHello(){
+        // alert("Hi");
+        // document.write("I'm Changed!");
+        const title= document.getElementById("Mytitle");
+        title.textContent = "Hello JavaScript!";
+    }
+
+    // form validation
+    // function total(obtMarks,totalmarks){}
+    function CalculatePercentage(){
+        // alert("Form submit Successfully!");
+        const obtMarksRef=document.getElementById("obtMarks");
+        const totalmarksRef=document.getElementById("totalmarks");
+        console.log(obtMarksRef.value);
+        console.log(totalmarksRef.value);
+
+        // type casting
+        const totalmarks=Number(totalmarksRef.value);
+        const obtMarks=Number(obtMarksRef.value);
+        const percentage = (obtMarks/totalmarks)*100;
+        const resultDivRef= document.getElementById("result");
+        resultDivRef.textContent="Percentage= "+ percentage;
+        // alert(percentage);
+    }
+
+
+
+   </script>
+</body>
+
+</html>

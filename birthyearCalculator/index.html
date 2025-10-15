@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator</title>
+</head>
+<body>
+
+  <h1>Age Calculator</h1>
+
+  <form onsubmit="calculateAge(); return false;">
+    <label for="birthYear">Enter your birth year:</label>
+    <input type="number" id="birthYear">
+    <button type="submit">Calculate Age</button>
+  </form>
+
+  <div id="ageResult"></div>
+
+  <script>
+    function calculateAge() {
+      const birthYearInput = document.getElementById("birthYear");
+      const birthYear = Number(birthYearInput.value);
+
+      const currentYear = new Date().getFullYear(); 
+      const age = currentYear - birthYear;
+      document.getElementById("ageResult").textContent = "Your age is " + age + " years.";
+    }
+  </script>
+
+</body>
+</html>
